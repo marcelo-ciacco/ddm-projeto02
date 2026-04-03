@@ -18,12 +18,12 @@ class _LoginPageState extends State<LoginPage> {
     }); 
   }*/
 
-  late final LoginViewmodel viewModel;
+  late final LoginViewModel viewModel;
 
   @override
   void initState() {
     super.initState();
-    viewModel = LoginViewmodel();
+    viewModel = LoginViewModel();
   }
 
   @override
@@ -36,7 +36,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: viewModel,
-      builder: (_, __) {
+      builder: (_, _) {
         return Scaffold(
           appBar: AppBar(
             title: Text("Login"),
@@ -119,7 +119,9 @@ class _LoginPageState extends State<LoginPage> {
                     SizedBox(
                       height: 50,
                       child: ElevatedButton(
-                        onPressed: viewModel.isLoading ? null : () {},
+                        onPressed: viewModel.isLoading
+                            ? null
+                            : () => viewModel.onLoginPressed(context),
                         child: viewModel.isLoading
                             ? const SizedBox(
                                 width: 22,
